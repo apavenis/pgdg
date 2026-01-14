@@ -1,10 +1,10 @@
 %global sname gdal
 
-%{!?gdaljava:%global gdaljava 0}
+%{!?gdaljava:%global gdaljava 1}
 
 %pgdg_set_gis_variables
 
-%if 0%{?rhel} == 0
+%if 0%{?rhel} == 8
 %global __python3 /usr/bin/python3.9
 %endif
 
@@ -14,7 +14,7 @@
 %{expand: %%global pyver %(echo `%{__python3} -c "import sys; sys.stdout.write(sys.version[:3])"`)}
 %endif
 %if 0%{?rhel} == 8
-%global python3_devel python3.9-devel
+%global python3_devel python39-devel
 %else
 %global python3_devel python3-devel
 %endif
