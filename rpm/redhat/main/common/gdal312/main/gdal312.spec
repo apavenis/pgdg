@@ -1,8 +1,12 @@
 %global sname gdal
 
-%{!?gdaljava:%global gdaljava 1}
+%{!?gdaljava:%global gdaljava 0}
 
 %pgdg_set_gis_variables
+
+%if 0%{?rhel} == 0
+%global __python3 /usr/bin/python3.9
+%endif
 
 %if 0%{?fedora} >= 41 || 0%{?rhel} >= 10 || 0%{?suse_version} == 1600
 %{expand: %%global pyver %(echo `%{__python3} -c "import sys; sys.stdout.write(sys.version[:4])"`)}
@@ -10,8 +14,7 @@
 %{expand: %%global pyver %(echo `%{__python3} -c "import sys; sys.stdout.write(sys.version[:3])"`)}
 %endif
 %if 0%{?rhel} == 8
-%global python3_devel python3.12-devel
-%global __python3 /usr/bin/python3.12
+%global python3_devel python3.9-devel
 %else
 %global python3_devel python3-devel
 %endif
@@ -199,8 +202,13 @@ BuildRequires:	xz-devel
 BuildRequires:	zlib-devel
 BuildRequires:	libtirpc-devel
 
+%if 0%{?rhel} == 8
+BuildRequires:	python39-numpy
+BuildRequires:	python39-setuptools
+%else
 BuildRequires:	python3-numpy
 BuildRequires:	python3-setuptools
+%endif
 
 BuildRequires:	qhull-devel
 %if 0%{?fedora} >= 40 || 0%{?rhel} >= 9
