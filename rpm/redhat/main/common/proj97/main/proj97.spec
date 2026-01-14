@@ -5,7 +5,7 @@
 
 Name:		%{sname}97
 Version:	9.7.1
-Release:	1PGDG%{?dist}
+Release:	1.fmi%{?dist}
 Epoch:		0
 Summary:	Cartographic projection software (PROJ)
 
@@ -13,6 +13,7 @@ License:	MIT
 URL:		https://proj.org
 Source0:	https://download.osgeo.org/%{sname}/%{sname}-%{version}.tar.gz
 Source2:	%{name}-pgdg-libs.conf
+Patch1:		proj-9.7-warn.patch
 
 BuildRequires:	sqlite-devel >= 3.7 libcurl-devel cmake >= 3.16 sqlite
 BuildRequires:	libtiff-devel pgdg-srpm-macros >= 1.0.52
@@ -25,6 +26,8 @@ BuildRequires:	gcc12-c++
 # The rest is safe:
 BuildRequires:	gcc-c++
 %endif
+
+Obsoletes:	proj95
 
 %if 0%{?suse_version} >= 1500
 # SLES ships the libraries with -devel subpackage:
@@ -48,6 +51,7 @@ This package contains libproj and the appropriate header files and man pages.
 
 %prep
 %setup -q -n %{sname}-%{version}
+%patch -P 1 -p1
 
 %build
 
