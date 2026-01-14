@@ -5,18 +5,13 @@
 %pgdg_set_gis_variables
 
 # Override PROJ:
-%if 0%{?rhel} && 0%{?rhel} == 8
-%global projmajorversion %proj96majorversion
-%global projfullversion %proj96fullversion
-%global projinstdir %proj96instdir
-%else
 %global projmajorversion %proj97majorversion
 %global projfullversion %proj97fullversion
 %global projinstdir %proj97instdir
-%endif
+
 Name:		%{sname}%{libgeotiffversion}
 Version:	1.7.4
-Release:	4PGDG%{?dist}
+Release:	4.1.fmi%{?dist}
 Summary:	GeoTIFF format library
 License:	MIT
 URL:		https://github.com/OSGeo/%{sname}
@@ -125,7 +120,7 @@ EOF
 %{libgeotiff17instdir}/bin/geotifcp
 %{libgeotiff17instdir}/bin/listgeo
 %{libgeotiff17instdir}/bin/makegeo
-%{libgeotiff17instdir}/lib/*
+%{libgeotiff17instdir}/lib/*.so.*
 %{libgeotiff17instdir}/man/man1/listgeo.1
 %{libgeotiff17instdir}/man/man1/geotifcp.1
 %{libgeotiff17instdir}/man/man1/applygeo.1
@@ -137,8 +132,14 @@ EOF
 %attr(0644,root,root) %{libgeotiff17instdir}/include/*.h
 %attr(0644,root,root) %{libgeotiff17instdir}/include/*.inc
 %{libgeotiff17instdir}/lib/pkgconfig/%{name}.pc
+%{libgeotiff17instdir}/lib/*.so
+%{libgeotiff17instdir}/lib/cmake
+%{libgeotiff17instdir}/lib/pkgconfig
 
 %changelog
+* Thu Jan 14 2026 Andris Pavenis <andris.pavenis@fmi.fi> - 1.7.4-4.1PGDG
+- Put development files into devel package instead of binary one
+
 * Mon Oct 13 2025 Devrim Gündüz <devrim@gunduz.org> - 1.7.4-4PGDG
 - Fix mock builds. Per report from Christoph Berg.
 
