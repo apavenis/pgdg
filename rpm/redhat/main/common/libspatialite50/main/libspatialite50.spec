@@ -13,19 +13,13 @@
 %global geosfullversion %geos314fullversion
 %global geosmajorversion %geos314majorversion
 %global geosinstdir %geos314instdir
-%if 0%{?rhel} && 0%{?rhel} == 8
-%global projmajorversion %proj96majorversion
-%global projfullversion %proj96fullversion
-%global projinstdir %proj96instdir
-%else
 %global projmajorversion %proj97majorversion
 %global projfullversion %proj97fullversion
 %global projinstdir %proj97instdir
-%endif
 
 Name:		%{sname}%{libspatialitemajorversion}
 Version:	5.1.0
-Release:	13PGDG%{?dist}
+Release:	13.1.fmi%{?dist}
 Summary:	Enables SQLite to support spatial data
 License:	MPLv1.1 or GPLv2+ or LGPLv2+
 URL:		https://www.gaia-gis.it/fossil/libspatialite

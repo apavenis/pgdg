@@ -28,15 +28,9 @@
 %global gdalsomajorversion	38
 %global libspatialitemajorversion	50
 
-%if 0%{?rhel} && 0%{?rhel} == 8
-%global projmajorversion %proj95majorversion
-%global projfullversion %proj95fullversion
-%global projinstdir %proj95instdir
-%else
-%global projmajorversion %proj95majorversion
-%global projfullversion %proj95fullversion
-%global projinstdir %proj95instdir
-%endif
+%global projmajorversion %proj97majorversion
+%global projfullversion %proj97fullversion
+%global projinstdir %proj97instdir
 
 %if 0%{?suse_version} <= 1600
 %global	g2clib_enabled 0
@@ -51,7 +45,7 @@
 
 Name:		%{sname}312
 Version:	3.12.1
-Release:	1.1PGDG%{?dist}
+Release:	1.1.fmi%{?dist}
 Summary:	GIS file format library
 License:	MIT
 URL:		https://www.gdal.org
@@ -79,7 +73,7 @@ BuildRequires:	lz4-devel bash-completion
 Requires:	lz4
 %endif
 
-BuildRequires:	ant cmake gcc-c++ bison pgdg-srpm-macros >= 1.0.45
+BuildRequires:	ant cmake gcc-c++ bison pgdg-srpm-macros >= 1.0.41
 
 BuildRequires:	armadillo-devel
 BuildRequires:	cfitsio-devel
