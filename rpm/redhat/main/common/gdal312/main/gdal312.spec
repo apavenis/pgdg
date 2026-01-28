@@ -45,7 +45,7 @@
 
 Name:		%{sname}312
 Version:	3.12.1
-Release:	1.1.fmi%{?dist}
+Release:	1.2.fmi%{?dist}
 Summary:	GIS file format library
 License:	MIT
 URL:		https://www.gdal.org
@@ -261,7 +261,7 @@ Requires: libtiff >= 4.1
 Requires: sqlite >= 3.31
 %endif
 # FMI: ensure that versions previosly used at FMI are removed
-#Obsoletes:	gdal310-libs gdal38-libs gdal35-libs
+Obsoletes:	gdal310-libs gdal38-libs gdal35-libs
 
 %if 0%{?suse_version}
 %if 0%{?suse_version} <= 1499
@@ -504,11 +504,12 @@ done
 %endif
 
 %changelog
-* Fri Jan  9 2026 Andris Pavenis <andris.pavenis@fmi.fi> - 3.12.1-1.1.fmi
+* Fri Jan  9 2026 Andris Pavenis <andris.pavenis@fmi.fi> - 3.12.1-1.2.fmi
 - Support also RHEL8 build when newer curl, sqlite and tiff are available
 - Require binary packages of libgeotiff and libspatialite instead of devel packages for gdal312-libs
 - Remove build require libarrow in case of RHEL8 (fails to build due to conflict)
 - Force use of python-3.9 for RHEL8/RockyLinux 8
+- Mark earlier versions as obsolete to avoid conflicts later
 
 * Thu Dec 18 2025 Devrim Gunduz <devrim@gunduz.org> - 3.12.1-1PGDG
 - Update to 3.12.1 per changes described at:
