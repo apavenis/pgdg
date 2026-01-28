@@ -10,16 +10,16 @@
 %pgdg_set_gis_variables
 
 # Override some variables.
-%global geosfullversion %geos314fullversion
-%global geosmajorversion %geos314majorversion
-%global geosinstdir %geos314instdir
+%global geosfullversion %geos313fullversion
+%global geosmajorversion %geos313majorversion
+%global geosinstdir %geos313instdir
 %global projmajorversion %proj97majorversion
 %global projfullversion %proj97fullversion
 %global projinstdir %proj97instdir
 
 Name:		%{sname}%{libspatialitemajorversion}
 Version:	5.1.0
-Release:	13.1.fmi%{?dist}
+Release:	13.2.fmi%{?dist}
 Summary:	Enables SQLite to support spatial data
 License:	MPLv1.1 or GPLv2+ or LGPLv2+
 URL:		https://www.gaia-gis.it/fossil/libspatialite
@@ -126,6 +126,9 @@ find %{buildroot} -type f -name "*.la" -delete
 %{libspatialiteinstdir}/lib/pkgconfig/spatialite.pc
 
 %changelog
+* Wed Jan 28 2026 Andris Pavenis <andris.pavenis@fmi.fi> - 5.1.0-13.1.fmi
+- Adapt for FMI use
+
 * Mon Dec 15 2025 Devrim Gunduz <devrim@gunduz.org> - 5.1.0-13PGDG
 - Use the latest pgdg-srpm-macros
 
