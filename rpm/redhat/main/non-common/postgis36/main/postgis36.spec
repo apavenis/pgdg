@@ -7,18 +7,11 @@
 %pgdg_set_gis_variables
 
 # Override some variables:
-%global	geosfullversion %geos314fullversion
-%global	geosmajorversion %geos314majorversion
+%global	geosfullversion %geos313fullversion
+%global	geosmajorversion %geos313majorversion
 %global	geosinstdir %geos314instdir
 
-%if 0%{?rhel} && 0%{?rhel} == 8
-%global	gdalfullversion %gdal38fullversion
-%global	gdalmajorversion %gdal38majorversion
-%global	gdalinstdir %gdal38instdir
-%global	projmajorversion %proj96majorversion
-%global	projfullversion %proj96fullversion
-%global	projinstdir %proj96instdir
-%else
+%if 0%{?rhel} && 0%{?rhel} >= 8
 %global	gdalfullversion %gdal312fullversion
 %global	gdalmajorversion %gdal312majorversion
 %global	gdalinstdir %gdal312instdir
@@ -52,7 +45,7 @@
 Summary:	Geographic Information Systems Extensions to PostgreSQL
 Name:		%{sname}%{postgiscurrmajorversion}_%{pgmajorversion}
 Version:	%{postgismajorversion}.1
-Release:	1PGDG%{?dist}
+Release:	1.1.fmi%{?dist}
 License:	GPLv2+
 Source0:	https://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
 Source2:	https://download.osgeo.org/postgis/docs/postgis-%{version}-en.pdf
