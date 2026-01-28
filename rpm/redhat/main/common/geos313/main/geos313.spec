@@ -7,7 +7,7 @@
 
 Name:		%{sname}%{_geosversion}
 Version:	3.13.1
-Release:	1PGDG%{?dist}
+Release:	1.1.fmi%{?dist}
 Summary:	GEOS is a C++ port of the Java Topology Suite
 
 License:	LGPLv2
@@ -21,6 +21,8 @@ BuildRequires:	cmake3 >= 3.15
 %endif
 BuildRequires:	libtool gcc-c++ pgdg-srpm-macros
 Provides:	geos%{_geosversion}-python >= %{version}
+
+Obsoletes:	geos312
 
 %description
 GEOS (Geometry Engine - Open Source) is a C++ port of the Java Topology
@@ -101,6 +103,9 @@ echo "%{geosinstdir}/%{_geoslibdir}/" > %{buildroot}%{_sysconfdir}/ld.so.conf.d/
 %{geosinstdir}/%{_geoslibdir}/pkgconfig/%{sname}.pc
 
 %changelog
+* Wed Jan 28 2026 Andris Pavenis <andris.pavenis@fmi.fi> 2.13.1-1.1.fmi
+- Mark geos312 as obsolete to avoid possible conflicts and loading 2 versions
+
 * Tue Mar 4 2025 Devrim Gunduz <devrim@gunduz.org> - 3.13.1-1PGDG
 - Update to 3.13.1 per changes described at:
   https://github.com/libgeos/geos/releases/tag/3.13.1
