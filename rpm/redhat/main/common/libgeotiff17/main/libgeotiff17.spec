@@ -4,6 +4,8 @@
 
 %pgdg_set_gis_variables
 
+%global __brp_check_rpaths %{nil}
+
 # Override PROJ:
 %global projmajorversion %proj97majorversion
 %global projfullversion %proj97fullversion

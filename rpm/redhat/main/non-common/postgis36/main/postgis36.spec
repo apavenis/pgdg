@@ -4,12 +4,14 @@
 %global postgiscurrmajorversion %(echo %{postgismajorversion}|tr -d '.')
 %global sname	postgis
 
+%global __brp_check_rpaths %{nil}
+
 %pgdg_set_gis_variables
 
 # Override some variables:
 %global	geosfullversion %geos313fullversion
 %global	geosmajorversion %geos313majorversion
-%global	geosinstdir %geos314instdir
+%global	geosinstdir %geos313instdir
 
 %if 0%{?rhel} && 0%{?rhel} >= 8
 %global	gdalfullversion %gdal312fullversion
@@ -45,7 +47,7 @@
 Summary:	Geographic Information Systems Extensions to PostgreSQL
 Name:		%{sname}%{postgiscurrmajorversion}_%{pgmajorversion}
 Version:	%{postgismajorversion}.1
-Release:	1.1.fmi%{?dist}
+Release:	1.2.fmi%{?dist}
 License:	GPLv2+
 Source0:	https://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
 Source2:	https://download.osgeo.org/postgis/docs/postgis-%{version}-en.pdf

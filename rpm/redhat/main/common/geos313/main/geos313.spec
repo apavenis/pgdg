@@ -5,6 +5,8 @@
 %global		geosinstdir /usr/%{sname}%{_geosversion}
 %global		_geoslibdir lib64
 
+%global __brp_check_rpaths %{nil}
+
 Name:		%{sname}%{_geosversion}
 Version:	3.13.1
 Release:	1.1.fmi%{?dist}

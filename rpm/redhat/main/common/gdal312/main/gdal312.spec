@@ -4,6 +4,8 @@
 
 %pgdg_set_gis_variables
 
+%global __brp_check_rpaths %{nil}
+
 %if 0%{?rhel} == 8
 %global __python3 /usr/bin/python3.9
 %endif

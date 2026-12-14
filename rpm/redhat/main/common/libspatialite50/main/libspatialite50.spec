@@ -2,6 +2,8 @@
 %global debug_package %{nil}
 %endif
 
+%global __brp_check_rpaths %{nil}
+
 %global sname libspatialite
 %global libspatialiteinstdir	/usr/%{name}
 

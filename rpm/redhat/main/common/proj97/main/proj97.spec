@@ -3,6 +3,8 @@
 
 %pgdg_set_gis_variables
 
+%global __brp_check_rpaths %{nil}
+
 Name:		%{sname}97
 Version:	9.7.1
 Release:	1.fmi%{?dist}

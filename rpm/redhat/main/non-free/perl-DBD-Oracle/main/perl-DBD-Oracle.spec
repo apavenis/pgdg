@@ -1,7 +1,7 @@
 %global		name perl-DBD-Oracle
 %global		pkgname %(echo %{name}| sed 's/perl-//')
 %{!?version:%global version 1.91_2}
-%{!?oi_release:%global oi_release 23.26.0.0.0}
+%{!?oi_release:%global oi_release 19.22.0.0.0}
 %global		release %{oi_release}PGDG%{dist}
 %global		perl_vendorarch %(eval "$(%{__perl} -V:installvendorarch)"; echo $installvendorarch)
 %global		custom_find_req %{_tmppath}/%{pkgname}-%{version}-find-requires
@@ -26,9 +26,9 @@ BuildRequires:	perl-interpreter
 BuildRequires:	perl-filetest
 %endif
 Requires:	perl(DBI) >= 1.51
-Requires:	oracle-instantclient-basic = %{oi_release}
-BuildRequires:	oracle-instantclient-devel = %{oi_release}
-BuildRequires:	oracle-instantclient-sqlplus = %{oi_release}
+Requires:	oracle-instantclient19.22-basic = %{oi_release}
+BuildRequires:	oracle-instantclient19.22-devel = %{oi_release}
+BuildRequires:	oracle-instantclient19.22-sqlplus = %{oi_release}
 Provides:	perl(DBD-Oracle) = %{version}
 Provides:	perl(DBD::Oracle) = %{version}
 
@@ -43,7 +43,7 @@ chmod -R u+w %{_builddir}/%{pkgname}-%{version}
 %build
 export ORACLE_HOME=$(dirname $(dirname $(rpm -ql oracle-instantclient-sqlplus | grep '/usr/lib/oracle/.*/sqlplus')))
 export LD_LIBRARY_PATH=$ORACLE_HOME/lib
-MKFILE=$(rpm -ql oracle-instantclient-devel | grep demo.mk)
+MKFILE=$(rpm -ql oracle-instantclient19.22-devel | grep demo.mk)
 %{__perl} Makefile.PL -m $MKFILE INSTALLDIRS="vendor" PREFIX=%{_prefix} -V %{oi_release}
 %{__make} %{?_smp_mflags} OPTIMIZE="%{optflags}"
 

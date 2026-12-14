@@ -1,5 +1,7 @@
 %global _vpath_builddir .
 
+%global __brp_check_rpaths %{nil}
+
 Summary:	C++ wrapper library around CGAL for PostGIS
 Name:		SFCGAL
 %if 0%{?suse_version} && 0%{?suse_version} == 1500
@@ -131,6 +133,9 @@ Development headers and libraries for SFCGAL.
 %{_libdir}/libSFCGAL.so*
 
 %changelog
+* Wed Jan 28 2026 Andris Pavenis <andris.pavenis.fmi.fi> - 2.2.0-4.1.fmi
+- Disable RPM rpath check
+
 * Fri Nov 7 2025 Devrim Gunduz <devrim@gunduz.org> - 2.2.0-4PGDG
 - Update dependency name on SLES 16
 
